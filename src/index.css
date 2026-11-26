@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-lato: "Lato", system-ui, -apple-system, sans-serif;
+
+  --color-vino: #5B0D22;
+  --color-rosa: #F7C5D1;
+  --color-dorado: #D4AF37;
+  --color-marfil: #FFF8F3;
+  --color-azul: #0D1B2A;
+  --color-beige: #F2E2C6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-lato);
+    scroll-behavior: smooth;
+    background-color: #FFF8F3;
+    color: #5B0D22;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-cinzel);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .font-quote {
+    font-family: var(--font-playfair);
+  }
+}
+
+/* Glassmorphism surfaces */
+.glass-light {
+  background: rgba(255, 248, 243, 0.56);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(247, 197, 209, 0.55);
+  box-shadow:
+    0 18px 46px -18px rgba(91, 13, 34, 0.1),
+    inset 0 1px 0 0 rgba(255, 248, 243, 0.85);
+  border-radius: 24px;
+}
+
+.glass-light-gold {
+  background: rgba(255, 248, 243, 0.54);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow:
+    0 20px 50px -20px rgba(91, 13, 34, 0.12),
+    inset 0 1px 0 0 rgba(255, 248, 243, 0.85);
+  border-radius: 24px;
+}
+
+.glass-dark {
+  background: rgba(255, 248, 243, 0.08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow:
+    0 20px 50px -18px rgba(13, 27, 42, 0.38),
+    inset 0 1px 0 0 rgba(255, 248, 243, 0.14);
+  border-radius: 24px;
+}
+
+.glass-nav {
+  background: rgba(255, 248, 243, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 10px 32px -12px rgba(91, 13, 34, 0.14);
+}
+
+/* Primary gold button with subtle luminous sweep */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #D4AF37 0%, #F2E2C6 48%, #D4AF37 100%);
+  background-size: 200% 200%;
+  color: #5B0D22;
+  border: 1px solid rgba(255, 248, 243, 0.55);
+  box-shadow:
+    0 12px 30px -10px rgba(212, 175, 55, 0.55),
+    inset 0 1px 0 rgba(255, 248, 243, 0.75);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-position 400ms ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow:
+    0 16px 36px -10px rgba(212, 175, 55, 0.72),
+    inset 0 1px 0 rgba(255, 248, 243, 0.9);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 248, 243, 0.45) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: goldSweep 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes goldSweep {
+  0%, 65% {
+    transform: translateX(-120%);
+  }
+  85%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0) scale(1.04);
+  }
+}
+
+@keyframes floatSlowReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 16px, 0) scale(0.97);
+  }
+}
+
+@keyframes butterflyFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(3deg);
+  }
+}
+
+@keyframes wingFlutter {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.84);
+  }
+}
+
+@keyframes particleDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(8px, -18px, 0) scale(1.18);
+    opacity: 0.78;
+  }
+}
+
+@keyframes particleTwinkle {
+  0%, 100% {
+    transform: scale(0.82) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.15) rotate(12deg);
+    opacity: 0.85;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 18s ease-in-out infinite;
+}
+
+.animate-float-slow-reverse {
+  animation: floatSlowReverse 22s ease-in-out infinite;
+}
+
+.animate-butterfly {
+  animation: butterflyFloat 7s ease-in-out infinite;
+}
+
+.animate-wings {
+  transform-origin: center;
+  animation: wingFlutter 4.5s ease-in-out infinite;
+}
+
+.animate-particle-drift {
+  animation: particleDrift 8s ease-in-out infinite;
+}
+
+.animate-particle-twinkle {
+  animation: particleTwinkle 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-slow-reverse,
+  .animate-butterfly,
+  .animate-wings,
+  .animate-particle-drift,
+  .animate-particle-twinkle,
+  .btn-gold::after {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

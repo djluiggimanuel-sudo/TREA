@@ -1,0 +1,6 @@
+{
+  "name": "Lo que no te vas a llevar al 2027 | TREA",
+  "description": "Inmersión en vivo de 3 días de TREA, Escuela de Terapia de Reintegración Espiritual en Amor. Tres encuentros para soltar lo que cargas y cerrar el año con más calma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
